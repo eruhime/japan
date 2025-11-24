@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Страница тайтла</title>
+    <link rel="stylesheet" href="../assets/style/title-page.css">
+    <script src="../assets/script/title-page.js" defer></script>
+</head>
+
+<body>
+
+    <div class="page-wrapper">
+
+        <aside class="sidebar">
+            <div class="cover-container">
+                <img src="../assets/img/shamanism.jpg" alt="Обложка тайтла" class="cover-image">
+
+            </div>
+
+            <div class="actions">
+                <a href="../pages/reader.html" class="btn btn-read">
+                    <img src="../assets/img/svg/book.svg" alt="" class="icon-img">
+                    Начать читать
+                </a>
+
+                <div class="status-btn-group" id="statusComponent">
+                    <button class="btn btn-add-status" id="addStatusBtn" type="button">
+                        Добавить в...
+                    </button>
+
+                    <button class="btn btn-remove-status" id="removeStatusBtn" type="button" disabled>
+                        Удалить из списка
+                    </button>
+
+                    <ul class="dropdown-menu status-menu hidden" id="statusDropdown">
+                        <li class="menu-item" data-status="read" tabindex="0">Читаю</li>
+                        <li class="menu-item" data-status="plan" tabindex="0">В планах</li>
+                        <li class="menu-item" data-status="dropped" tabindex="0">Брошено</li>
+                        <li class="menu-item" data-status="finished" tabindex="0">Прочитано</li>
+                        <li class="menu-item" data-status="favorite" tabindex="0">Любимые</li>
+                    </ul>
+                </div>
+            </div>
+        </aside>
+
+        <main class="content">
+
+            <header class="title-header">
+                <div class="header-left">
+                    <h1 class="title-ru">Смерть — единственный конец для злодейки</h1>
+                </div>
+
+                <div class="header-right">
+                    <div class="rating-row" title="Рейтинг">
+                        <img src="../assets/img/svg/star_rate_3.svg" alt="★" class="star-icon-img">
+                        <span class="rating-num">9.6</span>
+                        <span class="rating-count">7.7 K</span>
+                    </div>
+                    <button class="btn-rate-wide" id="openRatePopup" type="button">Оценить</button>
+                </div>
+            </header>
+
+            <section class="white-card">
+
+                <nav class="tabs">
+                    <button class="tab-btn active" data-tab="tab-about" type="button">О тайтле</button>
+                    <button class="tab-btn" data-tab="tab-chapters" type="button">Главы</button>
+                    <button class="tab-btn" data-tab="tab-comments" type="button">Комментарии</button>
+                    <button class="tab-btn" data-tab="tab-reviews" type="button">Отзывы</button>
+                </nav>
+
+                <div class="tab-content-container">
+
+                    <article id="tab-about" class="tab-pane active">
+                        <p class="description">Короткое описание сюжета...</p>
+
+                        <div class="stats-area">
+                            <div class="stats-column">
+                                <h3 class="stats-title">Оценки пользователей</h3>
+
+                                <div class="stat-row"><span class="stat-digit">10</span>
+                                    <div class="bar-container">
+                                        <div class="bar-fill color-green" style="width: 60%;"></div>
+                                    </div>
+                                    <span class="stat-val">6559</span>
+                                </div>
+                                <div class="stat-row"><span class="stat-digit">9</span>
+                                    <div class="bar-container">
+                                        <div class="bar-fill color-green" style="width: 15%;"></div>
+                                    </div>
+                                    <span class="stat-val">383</span>
+                                </div>
+                                <div class="stat-row"><span class="stat-digit">8</span>
+                                    <div class="bar-container">
+                                        <div class="bar-fill color-lime" style="width: 10%;"></div>
+                                    </div>
+                                    <span class="stat-val">328</span>
+                                </div>
+                                <div class="stat-row"><span class="stat-digit">7</span>
+                                    <div class="bar-container">
+                                        <div class="bar-fill color-lime" style="width: 5%;"></div>
+                                    </div>
+                                    <span class="stat-val">128</span>
+                                </div>
+                                <div class="stat-row"><span class="stat-digit">6</span>
+                                    <div class="bar-container">
+                                        <div class="bar-fill color-orange" style="width: 3%;"></div>
+                                    </div>
+                                    <span class="stat-val">79</span>
+                                </div>
+                                <div class="stat-row"><span class="stat-digit">5</span>
+                                    <div class="bar-container">
+                                        <div class="bar-fill color-orange" style="width: 2%;"></div>
+                                    </div>
+                                    <span class="stat-val">35</span>
+                                </div>
+                                <div class="stat-row"><span class="stat-digit">4</span>
+                                    <div class="bar-container">
+                                        <div class="bar-fill color-red" style="width: 1%;"></div>
+                                    </div>
+                                    <span class="stat-val">29</span>
+                                </div>
+                                <div class="stat-row"><span class="stat-digit">3</span>
+                                    <div class="bar-container">
+                                        <div class="bar-fill color-red" style="width: 1%;"></div>
+                                    </div>
+                                    <span class="stat-val">9</span>
+                                </div>
+                                <div class="stat-row"><span class="stat-digit">2</span>
+                                    <div class="bar-container">
+                                        <div class="bar-fill color-red" style="width: 1%;"></div>
+                                    </div>
+                                    <span class="stat-val">7</span>
+                                </div>
+                                <div class="stat-row"><span class="stat-digit">1</span>
+                                    <div class="bar-container">
+                                        <div class="bar-fill color-red" style="width: 2%;"></div>
+                                    </div>
+                                    <span class="stat-val">93</span>
+                                </div>
+                            </div>
+
+                            <div class="stats-column">
+                                <h3 class="stats-title">В списках у 123544 человек</h3>
+
+                                <div class="stat-row"><span class="stat-text">Читаю</span>
+                                    <div class="bar-container">
+                                        <div class="bar-fill color-blue" style="width: 50%;"></div>
+                                    </div>
+                                    <span class="stat-val">62k</span>
+                                </div>
+                                <div class="stat-row"><span class="stat-text">В планах</span>
+                                    <div class="bar-container">
+                                        <div class="bar-fill color-blue" style="width: 23%;"></div>
+                                    </div>
+                                    <span class="stat-val">28k</span>
+                                </div>
+                                <div class="stat-row"><span class="stat-text">Брошено</span>
+                                    <div class="bar-container">
+                                        <div class="bar-fill color-blue" style="width: 2%;"></div>
+                                    </div>
+                                    <span class="stat-val">1k</span>
+                                </div>
+                                <div class="stat-row"><span class="stat-text">Прочитано</span>
+                                    <div class="bar-container">
+                                        <div class="bar-fill color-blue" style="width: 12%;"></div>
+                                    </div>
+                                    <span class="stat-val">14k</span>
+                                </div>
+                                <div class="stat-row"><span class="stat-text">Любимые</span>
+                                    <div class="bar-container">
+                                        <div class="bar-fill color-blue" style="width: 10%;"></div>
+                                    </div>
+                                    <span class="stat-val">12k</span>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <section id="tab-chapters" class="tab-pane">
+                        <div class="chapters-control">
+                            <button class="sort-btn" id="sortChapters" type="button">
+                                <img src="../assets/img/svg/swap_vert.svg" alt="" class="icon-img">
+                                Сортировать
+                            </button>
+                        </div>
+                        <div class="chapters-list" id="chaptersList">
+                            <div class="chapter-row">Том 1 Глава 3</div>
+                            <div class="chapter-row">Том 1 Глава 2</div>
+                            <div class="chapter-row">Том 1 Глава 1</div>
+                        </div>
+                    </section>
+
+                    <section id="tab-comments" class="tab-pane">
+                        <div class="comment-wrapper" id="commentWrapper">
+                            <textarea id="commentInput" placeholder="Написать комментарий..."></textarea>
+                            <div class="comment-tools" id="commentTools">
+                                <button class="btn-cancel" id="commentCancel" type="button">Отменить</button>
+                                <button class="btn-submit" type="button">Отправить</button>
+                            </div>
+                        </div>
+
+                        <div class="grey-placeholder"></div>
+                        <div class="spacer-10"></div>
+                        <div class="grey-placeholder"></div>
+                    </section>
+
+                    <section id="tab-reviews" class="tab-pane">
+
+                        <div class="reviews-header-block">
+                            <button class="r-tab-item active" type="button">Все</button>
+                            <button class="r-tab-item" type="button">
+                                <img src="../assets/img/svg/good.svg" class="r-icon" alt=""> Положительные
+                            </button>
+                            <button class="r-tab-item" type="button">
+                                <img src="../assets/img/svg/bad.svg" class="r-icon" alt=""> Отрицательные
+                            </button>
+                            <button class="r-tab-item" type="button">
+                                <img src="../assets/img/svg/ok.svg" class="r-icon" alt=""> Нейтральные
+                            </button>
+                        </div>
+
+                        <div class="review-composer" id="reviewComposer">
+                            <div class="composer-placeholder" id="reviewPlaceholderText">Написать отзыв...</div>
+
+                            <div class="composer-expanded hidden" id="reviewExpanded">
+                                <input type="text" class="review-title-input" placeholder="Заголовок отзыва">
+                                <textarea class="review-text-input" placeholder="Текст отзыва..."></textarea>
+
+                                <div class="review-footer-row">
+                                    <div class="review-rating-select" id="reviewStars">
+                                        <button class="r-star" data-val="1" type="button"
+                                            aria-label="1 звезда"></button>
+                                        <button class="r-star" data-val="2" type="button"
+                                            aria-label="2 звезды"></button>
+                                        <button class="r-star" data-val="3" type="button"
+                                            aria-label="3 звезды"></button>
+                                        <button class="r-star" data-val="4" type="button"
+                                            aria-label="4 звезды"></button>
+                                        <button class="r-star" data-val="5" type="button" aria-label="5 звезд"></button>
+                                        <button class="r-star" data-val="6" type="button" aria-label="6 звезд"></button>
+                                        <button class="r-star" data-val="7" type="button" aria-label="7 звезд"></button>
+                                        <button class="r-star" data-val="8" type="button" aria-label="8 звезд"></button>
+                                        <button class="r-star" data-val="9" type="button" aria-label="9 звезд"></button>
+                                        <button class="r-star" data-val="10" type="button"
+                                            aria-label="10 звезд"></button>
+                                    </div>
+
+                                    <div class="review-actions-right">
+                                        <div class="param-dropdown-wrapper">
+                                            <button class="btn-params" id="btnParams" type="button">Параметры</button>
+                                            <div class="params-menu hidden" id="paramsMenu">
+                                                <div class="p-item" tabindex="0">Положительный</div>
+                                                <div class="p-item" tabindex="0">Отрицательный</div>
+                                                <div class="p-item" tabindex="0">Нейтральный</div>
+                                            </div>
+                                        </div>
+                                        <button class="btn-publish" type="button">Опубликовать</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grey-placeholder"></div>
+                        <div class="spacer-thin"></div>
+                        <div class="grey-placeholder"></div>
+                    </section>
+
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <div class="overlay hidden" id="ratingOverlay">
+        <div class="popup-box">
+            <div class="popup-head">
+                <span class="popup-title">Оценка тайтла</span>
+                <button class="popup-close" id="closePopup" type="button" aria-label="Закрыть">✕</button>
+            </div>
+            <div class="popup-color-block" id="popupColorBlock">
+                <div class="circle-number hidden" id="circleNumber">0</div>
+            </div>
+            <div class="stars-row" id="starsRow">
+                <button class="p-star" data-val="1" type="button" aria-label="1"></button>
+                <button class="p-star" data-val="2" type="button" aria-label="2"></button>
+                <button class="p-star" data-val="3" type="button" aria-label="3"></button>
+                <button class="p-star" data-val="4" type="button" aria-label="4"></button>
+                <button class="p-star" data-val="5" type="button" aria-label="5"></button>
+                <button class="p-star" data-val="6" type="button" aria-label="6"></button>
+                <button class="p-star" data-val="7" type="button" aria-label="7"></button>
+                <button class="p-star" data-val="8" type="button" aria-label="8"></button>
+                <button class="p-star" data-val="9" type="button" aria-label="9"></button>
+                <button class="p-star" data-val="10" type="button" aria-label="10"></button>
+            </div>
+            <div class="popup-footer">
+                <button class="btn-pop-cancel" id="cancelPopup" type="button">Отмена</button>
+                <button class="btn-pop-ok" type="button">Оценить</button>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>

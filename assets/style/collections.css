@@ -1,0 +1,757 @@
+@import '../style/reset.css';
+
+:root {
+  /* -- общие настройки страницы коллекций -- */
+  --collections-bg-body: #f0f2f5;
+  --collections-text-main: #333;
+  --collections-font-stack: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* -- главный контейнер -- */
+  --collections-cont-max-w: 1400px;
+  --collections-cont-bg: #ffffff;
+  --collections-cont-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+
+  /* -- поиск -- */
+  --collections-search-border: #ddd;
+  --collections-search-focus: #007bff;
+  --collections-search-shadow: rgba(0, 123, 255, 0.2);
+
+  /* -- сетка -- */
+  --collections-grid-gap: 20px;
+
+  /* -- карточка тайтла (обычная) -- */
+  --collections-item-card-w: 150px;
+  --collections-item-bg: #eee;
+  --collections-rating-bg: rgba(40, 167, 69, 0.9);
+  --collections-cat-text: #666;
+
+  /* -- кнопка создать коллекцию -- */
+  --collections-btn-create-bg: #007bff;
+  --collections-btn-create-hover: #0056b3;
+  --collections-btn-text: #ffffff;
+
+  /* -- карточка самой коллекции (большая) -- */
+  --collections-big-card-w: 400px;
+  --collections-big-card-min-h: 280px;
+  --collections-big-card-border: #e9ecef;
+  --collections-big-title-hover: #a94442;
+
+  /* -- статистика и стопка -- */
+  --collections-stat-bg: #f1f3f5;
+  --collections-stat-text: #6c757d;
+  --collections-stack-img-border: #ffffff;
+  --collections-stack-img-bg: #eee;
+  --collections-stack-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+
+  /* -- формы -- */
+  --collections-form-cont-max-w: 1200px;
+  --collections-input-border: #ccd0d5;
+  --collections-crumb-link: #007bff;
+  --collections-crumb-hover: #800000;
+
+  /* -- карточка добавления элемента -- */
+  --collections-add-card-border: #007bff;
+  --collections-add-card-bg: #f8f9fa;
+  --collections-add-card-hover: #e9f2ff;
+
+  /* -- страница одиночной коллекции -- */
+  --collections-single-cont-w: 1280px;
+  --collections-single-block-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --collections-single-title: #111827;
+  --collections-single-user-hover: #8B0000;
+  --collections-single-footer-border: #e5e7eb;
+}
+
+/* базовые настройки */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--collections-font-stack);
+  background-color: var(--collections-bg-body);
+  color: var(--collections-text-main);
+  line-height: 1.5;
+}
+
+/* контейнер каталога */
+.catalog-container {
+  max-width: var(--collections-cont-max-w);
+  margin: 2rem auto;
+  padding: 24px;
+  background-color: var(--collections-cont-bg);
+  border-radius: 8px;
+  box-shadow: var(--collections-cont-shadow);
+}
+
+h1 {
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+/* стили поиска */
+.search-bar {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  margin-bottom: 24px;
+  margin-top: -24px;
+}
+
+.search-bar input[type="text"] {
+  width: 100%;
+  padding: 12px 16px 12px 40px;
+  font-size: 1rem;
+  border: 1px solid var(--collections-search-border);
+  border-radius: 8px;
+}
+
+.search-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #888;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+}
+
+/* сетка карточек */
+.card-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+/* карточка тайтла */
+.item-card {
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  width: var(--collections-item-card-w);
+}
+
+.item-card .card-image-wrapper {
+  position: relative;
+  width: 100%;
+  padding-top: 140%;
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: var(--collections-item-bg);
+}
+
+.item-card .card-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.item-card .card-rating {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  background-color: var(--collections-rating-bg);
+  color: white;
+  font-weight: 700;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  padding: 2px 5px;
+}
+
+.item-card .card-info {
+  padding: 8px 2px;
+}
+
+.item-card .card-title {
+  font-weight: 600;
+  line-height: 1.4;
+  font-size: 0.9rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  height: 2.8em;
+}
+
+.item-card .card-category {
+  font-size: 0.8rem;
+  color: var(--collections-cat-text);
+  margin-top: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* стили страницы коллекций */
+.collections-header {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+/* кнопка создать */
+.btn-create {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: var(--collections-btn-create-bg);
+  color: var(--collections-btn-text);
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.btn-create:hover {
+  background-color: var(--collections-btn-create-hover);
+}
+
+/* карточка коллекции */
+.collection-card {
+  width: var(--collections-big-card-w);
+  min-height: var(--collections-big-card-min-h);
+  background-color: #ffffff;
+  border: 1px solid var(--collections-big-card-border);
+  border-radius: 8px;
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+  position: relative;
+  overflow: hidden;
+}
+
+.collection-card:hover .card-title {
+  color: var(--collections-big-title-hover);
+}
+
+/* верхняя часть карточки */
+.collection-card .card-info {
+  padding: 16px;
+  text-align: center;
+}
+
+.collection-card .card-info .card-title {
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin-bottom: 16px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color 0.2s ease;
+}
+
+/* статистика */
+.collection-card .card-stats {
+  display: flex;
+  gap: 12px;
+  color: var(--collections-stat-text);
+  font-size: 0.9rem;
+  justify-content: center;
+}
+
+.stat-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background-color: var(--collections-stat-bg);
+  padding: 4px 10px;
+  border-radius: 12px;
+}
+
+.stat-item svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+
+/* стопка обложек */
+.stack-image {
+  position: absolute;
+  width: 140px;
+  height: 168px;
+  border: 2px solid var(--collections-stack-img-border);
+  border-radius: 4px;
+  box-shadow: var(--collections-stack-shadow);
+  background-color: var(--collections-stack-img-bg);
+  bottom: -30px;
+  transition: none;
+}
+
+/* обложка 1 (задняя) */
+.image-1 {
+  left: calc(50% - 150px);
+  z-index: 1;
+  transform: rotate(-10deg);
+  bottom: -20px;
+}
+
+/* обложка 2 (средняя) */
+.image-2 {
+  left: calc(50% - 60px);
+  z-index: 2;
+  transform: rotate(0deg);
+}
+
+/* обложка 3 (передняя) */
+.image-3 {
+  left: calc(50% + 30px);
+  z-index: 3;
+  transform: rotate(10deg);
+  bottom: -40px;
+}
+
+/* контейнер формы */
+.form-container {
+  max-width: var(--collections-form-cont-max-w);
+  margin: 20px auto;
+  padding: 24px;
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+/* хлебные крошки */
+.breadcrumbs {
+  font-size: 16px;
+  margin-bottom: 24px;
+  color: var(--collections-stat-text);
+}
+
+.breadcrumbs a {
+  color: var(--collections-crumb-link);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.breadcrumbs a:hover {
+  color: var(--collections-crumb-hover);
+  text-decoration: underline;
+}
+
+.breadcrumbs span {
+  margin: 0 8px;
+}
+
+/* группы полей */
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 8px;
+  font-size: 16px;
+}
+
+.form-control {
+  width: 100%;
+  padding: 12px;
+  font-size: 16px;
+  border: 1px solid var(--collections-input-border);
+  border-radius: 6px;
+  box-sizing: border-box;
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--collections-search-focus);
+  box-shadow: 0 0 0 2px var(--collections-search-shadow);
+}
+
+textarea.form-control {
+  resize: vertical;
+  min-height: 100px;
+}
+
+/* кнопки формы */
+.btn {
+  display: inline-block;
+  padding: 12px 20px;
+  font-size: 16px;
+  font-weight: 600;
+  text-align: center;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s, box-shadow 0.2s;
+}
+
+.btn-submit {
+  background-color: var(--collections-btn-create-bg);
+  color: white;
+}
+
+.btn-submit:hover {
+  background-color: var(--collections-btn-create-hover);
+}
+
+.form-actions {
+  text-align: left;
+}
+
+/* сетка элементов коллекции */
+/* карточка коллекции */
+.collection-card {
+  width: var(--collections-big-card-w);
+  min-height: var(--collections-big-card-min-h);
+  background-color: #ffffff;
+  border: 1px solid var(--collections-big-card-border);
+  border-radius: 8px;
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.3s ease, border-color 0.3s;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+}
+
+.collection-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+  border-color: #b0b0b0;
+}
+
+.collection-card:hover .card-title {
+  color: var(--collections-big-title-hover);
+}
+
+.collection-card:active {
+  transform: translateY(-4px) scale(0.98);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.add-element-card {
+  width: 150px;
+  height: 210px;
+  border: 2px dashed var(--collections-add-card-border);
+  border-radius: 8px;
+  background-color: var(--collections-add-card-bg);
+  cursor: pointer;
+  padding: 0;
+  overflow: hidden;
+  transition: background-color 0.2s, border-color 0.2s;
+  display: flex;
+  flex-direction: column;
+}
+
+.add-element-card:hover {
+  background-color: var(--collections-add-card-hover);
+  border-color: var(--collections-btn-create-hover);
+}
+
+.add-element-visual {
+  height: 210px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--collections-add-card-border);
+  position: relative;
+}
+
+.add-element-visual .plus-icon {
+  font-size: 48px;
+  font-weight: 300;
+  line-height: 1;
+}
+
+.add-element-info {
+  padding: 8px 2px;
+  text-align: center;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+
+.add-element-title {
+  font-weight: 600;
+  line-height: 1.4;
+  font-size: 14px;
+  color: var(--collections-add-card-border);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  height: 39px;
+}
+
+/* модальное окно поиск */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  padding-top: 100px;
+  justify-content: center;
+  align-items: flex-start;
+  z-index: 1000;
+}
+
+.modal-content {
+  background-color: white;
+  border-radius: 8px;
+  width: 1200px;
+  max-width: 90%;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+  padding: 0;
+  overflow: hidden;
+}
+
+.modal-search-wrapper {
+  display: flex;
+  align-items: center;
+  padding: 16px;
+  position: relative;
+}
+
+.search-icon {
+  position: absolute;
+  left: 20px;
+  width: 20px;
+  height: 20px;
+  pointer-events: none;
+}
+
+.modal-search {
+  width: 100%;
+  padding: 12px 12px 12px 48px;
+  font-size: 18px;
+  border: none;
+  box-sizing: border-box;
+  border-radius: 0;
+}
+
+.modal-search:focus {
+  outline: none;
+}
+
+.modal-divider {
+  border-top: 1px solid #e0e0e0;
+  margin: 0 16px;
+}
+
+.modal-results-area {
+  min-height: 100px;
+  padding: 16px;
+}
+
+/* страница одиночной коллекции */
+.page-container {
+  max-width: 1400px;
+  margin: 30px auto;
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  position: relative;
+}
+
+.collection-header {
+  padding: 30px 40px 10px 40px;
+}
+
+.collection-body {
+  padding: 20px 40px 40px 40px;
+}
+
+.section-divider {
+  margin: 0;
+  border: none;
+  border-top: 1px solid #e5e7eb;
+}
+
+.container {
+  max-width: var(--collections-single-cont-w);
+  margin-left: auto;
+  margin-right: auto;
+  padding: 1rem;
+  padding-bottom: 2rem;
+}
+
+.block-one {
+  background-color: #ffffff;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.5rem;
+  box-shadow: var(--collections-single-block-shadow);
+  padding: 1.5rem;
+}
+
+.separator {
+  height: 1.5rem;
+  width: 100%;
+  background-color: transparent;
+}
+
+.block-two {
+  background-color: #ffffff;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.5rem 0.5rem 0 0;
+  box-shadow: var(--collections-single-block-shadow);
+  padding: 1.5rem;
+  padding-bottom: 1rem;
+}
+
+.block-one-header {
+  margin-bottom: 1rem;
+}
+
+.breadcrumb-link {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: #565353;
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.breadcrumb-link:hover,
+.breadcrumb-link:focus {
+  color: #000000;
+}
+
+.icon-img {
+  height: 1.25rem;
+  width: 1.25rem;
+  fill: #888888;
+  transition: fill 0.2s ease;
+}
+
+.breadcrumb-link:hover .icon-img,
+.breadcrumb-link:focus .icon-img {
+  fill: #000000;
+}
+
+.collection-title {
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: var(--collections-single-title);
+  margin-bottom: 1.25rem;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.user-avatar {
+  height: 2.5rem;
+  width: 2.5rem;
+  border-radius: 6px;
+  object-fit: cover;
+  background-color: #eee;
+}
+
+.user-meta {
+  display: flex;
+  flex-direction: row;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.user-name {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #1f2937;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.user-name:hover,
+.user-name:active {
+  color: var(--collections-single-user-hover);
+}
+
+.post-date {
+  font-size: 0.875rem;
+  color: #6b7280;
+}
+
+.description {
+  color: #374151;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.description p {
+  margin-bottom: 1rem;
+}
+
+.description p:last-child {
+  margin-bottom: 0;
+}
+
+.item-card:hover .card-title,
+.item-card:active .card-title {
+  color: var(--collections-single-user-hover);
+}
+
+/* липкий подвал */
+.sticky-footer {
+  position: sticky;
+  bottom: 0;
+  background-color: #ffffff;
+  border-top: 1px solid var(--collections-single-footer-border);
+  box-shadow: var(--collections-single-block-shadow);
+  border-radius: 0 0 0.5rem 0.5rem;
+  z-index: 50;
+  padding: 15px 40px;
+}
+
+.footer-stats {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  text-align: left;
+  gap: 2rem;
+}
+
+.footer-stat {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5rem;
+  color: #374151;
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.footer-icon {
+  height: 1.25rem;
+  width: 1.25rem;
+}
+
+.stat-number {
+  font-weight: 600;
+}

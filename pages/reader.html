@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Чтение главы</title>
+    <link rel="stylesheet" href="../assets/style/reader.css">
+    <script src="../assets/script/reader.js" defer></script>
+</head>
+<body>
+
+    <header class="reader-header">
+        <div class="header-left">
+            <a href="./viewreading-lists.html" class="btn-icon-link" aria-label="Назад">
+                <img src="../assets/img/svg/arrow_back.svg" alt="" class="icon-img">
+            </a>
+            <a href="./viewreading-lists.html" class="header-title-link">
+                Смерть — единственный конец для злодейки
+            </a>
+        </div>
+
+        <nav class="header-center">
+            <a href="#" class="nav-arrow" aria-label="Предыдущая глава">
+                <img src="../assets/img/svg/arrow-left.svg.svg" alt="" class="icon-img">
+            </a>
+            
+            <button class="toc-trigger" id="tocBtn" type="button">
+                Том 1 Глава 4
+            </button>
+
+            <a href="#" class="nav-arrow" aria-label="Следующая глава">
+                <img src="../assets/img/svg/arrow-right.svg.svg" alt="" class="icon-img">
+            </a>
+        </nav>
+
+        <div class="header-right">
+            </div>
+    </header>
+
+    <div class="sidebar-overlay hidden" id="sidebarOverlay"></div>
+    
+    <aside class="sidebar-drawer" id="sidebarDrawer">
+        <div class="sidebar-header">
+            <span class="sidebar-title">Список глав</span>
+            <button class="sort-btn" id="sortBtn" type="button">
+                <img src="../assets/img/svg/swap_vert.svg" alt="" class="icon-img-small"> 
+                Сортировать
+            </button>
+        </div>
+        
+        <nav class="chapter-list" id="chapterList">
+            <button class="chapter-item current" type="button">Том 1 Глава 4</button>
+            <button class="chapter-item" type="button">Том 1 Глава 3</button>
+            <button class="chapter-item" type="button">Том 1 Глава 2</button>
+            <button class="chapter-item" type="button">Том 1 Глава 1</button>
+            <button class="chapter-item" type="button">Том 1 Глава 0 - Персонажи</button>
+        </nav>
+    </aside>
+
+    <main class="reader-content">
+        <h1 class="chapter-title">Том 1 Глава 4</h1>
+        
+        <p>Розововолосый крикнул в сторону двери.</p>
+        <p>Через некоторое время прибыл дворецкий, вместе с многочисленными слугами.</p>
+        <p>"Второй юный господин! Что случилось!"</p>
+        
+        <figure class="content-image-wrapper">
+            <img src="../assets/img/7.jpg" alt="Иллюстрация к главе" class="content-image">
+        </figure>
+
+        <p>"Уведите и заприте эту тварь в темнице."</p>
+        <p>"Ю-юный господин! Я сожалею! Юный господин! Юный господин!"</p>
+        <p>Горничную, действовавшую мне на нервы все утро, выволокли из комнаты по первому слову розововолосого.</p>
+        <p>Я никак не участвовала в этом, потому что была слишком занята своим телом.</p>
+        <p>Я бессильно облокотилась на стул, все еще прикрывая рот. Розововолосый протянул ко мне руку.</p>
+        <p>Он слегка сжал мои плечи. Это было неожиданно и довольно нежно.</p>
+        <p>"Эй. Ты в порядке?"</p>
+        <p>"........"</p>
+        <p>"Почему ты просто сидела там и ела это? Ты должна была закричать и перевернуть стол, устроить скандал, как ты обычно делаешь, идиотка."</p>
+    </main>
+
+    <footer class="reader-footer">
+        
+        <nav class="nav-block">
+            <a href="#" class="nav-btn-large">
+                <img src="../assets/img/svg/arrow-left.svg.svg" alt="" class="icon-img-small"> Назад
+            </a>
+            <a href="#" class="nav-btn-large">
+                Вперед <img src="../assets/img/svg/arrow-right.svg.svg" alt="" class="icon-img-small">
+            </a>
+        </nav>
+
+        <section class="comments-section">
+            <div class="comment-input-container" id="commentContainer">
+                <textarea id="commentInput" placeholder="Написать комментарий..."></textarea>
+                <div class="comment-actions hidden" id="commentActions">
+                    <button class="btn-cancel" id="cancelComment" type="button">Отменить</button>
+                    <button class="btn-send" type="button">Отправить</button>
+                </div>
+            </div>
+
+            <article class="comment-placeholder"></article>
+            <article class="comment-placeholder"></article>
+        </section>
+
+    </footer>
+
+</body>
+</html>

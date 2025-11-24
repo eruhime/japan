@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Создание коллекции</title>
+    <link rel="stylesheet" href="../assets/style/collections.css">
+    <script src="../assets/script/createcollections.js" defer></script>
+</head>
+<body>
+
+    <div class="form-container">
+        
+        <div class="breadcrumbs">
+            <a href="./collections.html">Коллекции</a>
+            <span>/</span>
+            <span>Создание</span>
+        </div>
+
+        <form action="#" method="post">
+            
+            <div class="form-group">
+                <label for="collection-name">Название коллекции</label>
+                <input type="text" id="collection-name" class="form-control" name="collection-name">
+            </div>
+
+            <div class="form-group">
+                <label for="collection-description">Описание коллекции (необязательно)</label>
+                <textarea id="collection-description" class="form-control" name="collection-description" rows="6"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Элементы коллекции</label>
+                <div class="collection-items-grid">
+                    
+                    <button type="button" class="add-element-card" id="open-modal-btn">
+                        <div class="add-element-visual">
+                            <span class="plus-icon">+</span>
+                        </div>
+                        <div class="add-element-info">
+                            <span class="add-element-title">Добавить элемент</span>
+                        </div>
+                    </button>
+
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-submit">Создать</button>
+            </div>
+
+        </form>
+    </div>
+
+    <div class="modal-overlay" id="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-search-wrapper">
+                <img src="../assets/img/svg/search.svg" alt="Поиск" class="search-icon">
+                <input type="search" class="modal-search" placeholder="Поиск тайтлов...">
+            </div>
+            <div class="modal-divider"></div>
+            <div class="modal-results-area">
+                </div>
+        </div>
+    </div>
+
+</body>
+</html>

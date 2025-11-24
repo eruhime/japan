@@ -1,0 +1,325 @@
+@import '../style/reset.css';
+
+:root {
+  /* -- настройки самой страницы -- */
+  --log-page-bg: #f5f6f8;
+  --log-font-main: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  
+  /* -- логотип -- */
+  --log-logo-text: #333;
+  --log-logo-accent: #4f70ff;
+  
+  /* -- карточка -- */
+  --log-card-bg: #ffffff;
+  --log-card-radius: 12px;
+  --log-card-shadow: 0 5px 20px rgba(0, 0, 0, 0.02);
+  --log-card-width: 420px;
+  
+  /* -- табы (вкладки) -- */
+  --log-tab-text: #888;
+  --log-tab-active: #333;
+  --log-tab-border: #eee;
+  --log-tab-line: #4f70ff;
+  
+  /* -- поля ввода -- */
+  --log-input-bg: #ffffff;
+  --log-input-border: #e0e0e0;
+  --log-input-focus: #4f70ff;
+  --log-input-text: #333;
+  --log-input-placeholder: #999;
+  
+  /* -- кнопки -- */
+  --log-btn-bg: #4f70ff;
+  --log-btn-hover: #3e60ff;
+  --log-btn-text: #ffffff;
+  
+  /* -- ссылки и текст -- */
+  --log-link-color: #4f70ff;
+  --log-text-muted: #999;
+  --log-info-bg: #eef6ff;
+  --log-info-text: #1976d2;
+}
+
+body {
+  background-color: var(--log-page-bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  padding-top: 60px;
+}
+
+/* лого */
+.logo-container {
+  margin-bottom: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.logo-text {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--log-logo-text);
+  margin: 0 5px;
+}
+
+.logo-bracket {
+  display: block;
+  width: 10px;
+  height: 10px;
+  border-color: var(--log-logo-accent);
+  border-style: solid;
+}
+
+.logo-bracket.left {
+  border-width: 3px 0 0 3px;
+  margin-top: -10px;
+}
+
+.logo-bracket.right {
+  border-width: 0 3px 3px 0;
+  margin-bottom: -10px;
+}
+
+/* карточка */
+.auth-card {
+  background: var(--log-card-bg);
+  width: var(--log-card-width);
+  max-width: 95%;
+  border-radius: var(--log-card-radius);
+  padding: 30px 40px;
+  box-shadow: var(--log-card-shadow);
+  margin-bottom: 40px;
+  text-align: center;
+}
+
+/* табы */
+.auth-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  border-bottom: 1px solid var(--log-tab-border);
+  margin-bottom: 25px;
+  padding-bottom: 10px;
+}
+
+.tab-item {
+  color: var(--log-tab-text);
+  font-size: 14px;
+  cursor: pointer;
+  padding-bottom: 8px;
+  position: relative;
+  transition: color 0.2s;
+  outline: none;
+}
+
+.tab-item.active {
+  color: var(--log-tab-active);
+  font-weight: 500;
+}
+
+/* полоска активного таба */
+.tab-item.active::after {
+  content: '';
+  position: absolute;
+  bottom: -11px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: var(--log-tab-line);
+}
+
+.tab-content {
+  display: none;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.tab-content.active {
+  display: flex;
+}
+
+/* соцсети */
+.social-label {
+  color: var(--log-text-muted);
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+
+.social-icons {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.social-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  cursor: pointer;
+  object-fit: contain;
+  transition: opacity 0.2s;
+}
+
+.social-icon:hover {
+  opacity: 0.8;
+}
+
+.divider {
+  color: var(--log-text-muted);
+  font-size: 13px;
+  margin: 10px 0;
+}
+
+/* поля ввода */
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.input-field {
+  width: 100%;
+  padding: 12px 15px;
+  border: 1px solid var(--log-input-border);
+  border-radius: 6px;
+  font-size: 14px;
+  color: var(--log-input-text);
+  outline: none;
+  background-color: var(--log-input-bg);
+  transition: border-color 0.2s;
+}
+
+.input-field:focus {
+  border-color: var(--log-input-focus);
+}
+
+.input-field::placeholder {
+  color: var(--log-input-placeholder);
+}
+
+/* инфо блок для сброса */
+.info-box {
+  background-color: var(--log-info-bg);
+  color: var(--log-info-text);
+  padding: 15px;
+  border-radius: 6px;
+  font-size: 13px;
+  line-height: 1.4;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+/* кнопки */
+.btn-primary {
+  width: 100%;
+  background-color: var(--log-btn-bg);
+  color: var(--log-btn-text);
+  border: none;
+  padding: 12px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 5px;
+  transition: background-color 0.2s;
+}
+
+.btn-primary:hover {
+  background-color: var(--log-btn-hover);
+}
+
+.btn-text {
+  background: none;
+  border: none;
+  color: var(--log-logo-text);
+  font-size: 14px;
+  cursor: pointer;
+  margin-top: 15px;
+  text-decoration: underline;
+}
+
+/* ссылки внизу */
+.bottom-links {
+  font-size: 13px;
+  color: var(--log-text-muted);
+  margin-top: 10px;
+}
+
+.bottom-links a {
+  color: var(--log-link-color);
+  text-decoration: none;
+}
+
+.bottom-links.centered {
+  text-align: center;
+}
+
+.agreement-text {
+  color: var(--log-text-muted);
+  font-size: 12px;
+  line-height: 1.4;
+  margin-top: 20px;
+}
+
+.agreement-text a {
+  color: var(--log-link-color);
+  text-decoration: none;
+}
+
+/* подтверждение входа */
+.auth-title {
+  font-size: 20px;
+  margin-bottom: 20px;
+  color: var(--log-logo-text);
+}
+
+.auth-description {
+  color: #777;
+  font-size: 14px;
+  margin-bottom: 25px;
+  line-height: 1.4;
+}
+
+.user-preview-row {
+  background-color: #f7f8fa;
+  border-radius: 8px;
+  padding: 8px 15px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+.user-avatar-img {
+  width: 32px;
+  height: 32px;
+  border-radius: 4px;
+  object-fit: cover;
+}
+
+.user-nickname {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--log-logo-text);
+}
+
+/* подвал */
+.footer-text {
+  max-width: 600px;
+  text-align: center;
+  color: #bbb;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.small-warning {
+  margin-top: 10px;
+  font-size: 10px;
+  color: #ccc;
+}

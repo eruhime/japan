@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Настройки пользователя</title>
+    <link rel="stylesheet" href="../assets/style/setting.css">
+    <script src="../assets/script/settings.js" defer></script>
+</head>
+<body>
+
+    <main class="settings-container">
+
+        <section class="settings-card avatar-card">
+            <header class="card-header">
+                <a href="../index.html" class="home-link" aria-label="На главную">
+                    <img src="../assets/img/svg/arrow_back.svg" alt="" class="icon-img">
+                </a>
+                <h2>Аватар</h2>
+            </header>
+            
+            <div class="avatar-content">
+                <div class="upload-zone" role="button" tabindex="0">
+                    <div class="upload-placeholder">
+                        <img src="../assets/img/svg/cloud_upload.svg" alt="" class="upload-icon">
+                        <span>Нажмите или<br>перетащите<br>изображение</span>
+                    </div>
+                </div>
+
+                <figure class="current-avatar-wrapper">
+                    <img src="../assets/img/5.jpg" alt="Текущий аватар" class="current-img">
+                    <button class="delete-btn" type="button" aria-label="Удалить аватар">
+                        <img src="../assets/img/svg/delete.svg" alt="">
+                    </button>
+                </figure>
+            </div>
+        </section>
+
+        <section class="settings-card info-card">
+            <header class="card-header">
+                <h2>Информация</h2>
+            </header>
+
+            <form class="settings-form" action="#" method="post">
+                <div class="form-group">
+                    <label for="nickname">Никнейм</label>
+                    <input type="text" id="nickname" name="nickname" value="adeiy-li-6lYvWfS" class="form-input">
+                </div>
+
+                <div class="form-group">
+                    <label for="gender">Пол</label>
+                    <div class="select-wrapper">
+                        <select id="gender" name="gender" class="form-select">
+                            <option value="none">Не указан</option>
+                            <option value="male">Мужской</option>
+                            <option value="female">Женский</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="about">О себе</label>
+                    <textarea id="about" name="about" class="form-textarea"></textarea>
+                </div>
+
+                <button class="save-btn" type="submit">Сохранить</button>
+            </form>
+        </section>
+
+    </main>
+
+</body>
+</html>

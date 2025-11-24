@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Авторизация Eruhime</title>
+    <script src="../assets/script/log.js" defer></script>
+    <link rel="stylesheet" href="../assets/style/log.css">
+</head>
+
+<body>
+
+    <div class="logo-container">
+        <h1 class="logo-text">Eruhime</h1>
+    </div>
+
+    <div class="auth-card" id="main-auth-block">
+
+        <div class="auth-tabs">
+            <div class="tab-item active" onclick="switchTab('login')" role="button" tabindex="0">Вход</div>
+            <div class="tab-item" onclick="switchTab('register')" role="button" tabindex="0">Регистрация</div>
+            <div class="tab-item" onclick="switchTab('reset')" role="button" tabindex="0">Сброс пароля</div>
+        </div>
+
+        <div id="tab-login" class="tab-content active">
+            <div class="social-label">Через соцсети</div>
+            <div class="social-icons">
+                <img src="../assets/img/svg/twitter.svg" alt="Twitter" class="social-icon">
+                <img src="../assets/img/svg/google.svg" alt="Google" class="social-icon">
+                <img src="../assets/img/svg/facebook.svg" alt="Facebook" class="social-icon">
+            </div>
+
+            <div class="divider">Или через логин и пароль</div>
+
+            <div class="input-group">
+                <input type="text" class="input-field" placeholder="Email или никнейм" aria-label="Email или никнейм">
+                <input type="password" class="input-field" placeholder="Пароль" aria-label="Пароль">
+            </div>
+
+            <button class="btn-primary" onclick="simulateLogin()">Войти</button>
+
+            <div class="bottom-links">
+                Вы забыли пароль? <a href="#" onclick="switchTab('reset')">Восстановить</a>
+            </div>
+        </div>
+
+        <div id="tab-register" class="tab-content">
+            <div class="social-label">Через соцсети</div>
+            <div class="social-icons">
+                <img src="../assets/img/svg/twitter.svg" alt="Twitter" class="social-icon">
+                <img src="../assets/img/svg/google.svg" alt="Google" class="social-icon">
+                <img src="../assets/img/svg/facebook.svg" alt="Facebook" class="social-icon">
+            </div>
+
+            <div class="agreement-text">
+                Регистрируясь, вы соглашаетесь с <a href="#">условиями использования сайта</a>
+            </div>
+        </div>
+
+        <div id="tab-reset" class="tab-content">
+            <input type="text" class="input-field" placeholder="Email" aria-label="Email для восстановления">
+
+            <div class="info-box">
+                Пожалуйста, укажите email, который вы использовали для входа на сайт
+            </div>
+
+            <button class="btn-primary">Сбросить</button>
+
+            <div class="bottom-links">
+                Не можете вспомнить почту? <a href="#">Подсказать</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="auth-card" id="confirm-auth-block" style="display: none;">
+        <h2 class="auth-title">Авторизация</h2>
+
+        <p class="auth-description">
+            Приложение <strong>«Eruhime»</strong> запрашивает разрешение на доступ к учётной записи
+        </p>
+
+        <div class="user-preview-row">
+            <img src="../assets/img/default_avatar.png" alt="Аватар пользователя" class="user-avatar-img">
+            <span class="user-nickname">adeiy-li-6lYvWfS</span>
+        </div>
+
+        <button class="btn-primary">Продолжить как adeiy-li-6lYvWfS</button>
+
+        <button class="btn-text" onclick="cancelLogin()">Отменить</button>
+
+        <div class="bottom-links centered">
+            <a href="#" onclick="cancelLogin()">Войти в другой аккаунт</a>
+        </div>
+    </div>
+
+</body>
+
+</html>

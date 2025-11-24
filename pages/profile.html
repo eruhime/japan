@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Профиль</title>
+    <link rel="stylesheet" href="../assets/style/profile.css">
+    <script src="../assets/script/profile.js" defer></script>
+</head>
+
+<body>
+
+    <aside class="edit-panel" id="edit-panel">
+        <div class="edit-panel-container">
+            <button class="edit-panel-btn-main" id="btn-select-all">
+                <span class="check-mark"> <img src="../assets/img/svg/check_white.svg" alt=""></span> Выбрано <span id="selected-count">0</span>
+            </button>
+            <div class="edit-panel-actions">
+                <button class="edit-panel-btn" id="btn-move-open">Переместить в...</button>
+                <button class="edit-panel-btn delete-btn" id="btn-delete-open">Удалить выбранные</button>
+                <button class="edit-panel-close" id="btn-edit-close"><img src="../assets/img/svg/close.svg" alt=""></button>
+            </div>
+        </div>
+    </aside>
+
+    <div class="profile-page-background">
+        <header class="profile-header-card">
+            <section class="profile-header">
+                <div class="profile-header-left">
+                    <img src="" class="profile-avatar" alt="Аватар пользователя">
+                    <span class="profile-username">adeiy-li-6YvWS</span>
+                </div>
+                <button class="settings-button">Настройки</button>
+            </section>
+            <nav class="profile-tabs-nav">
+                <ul class="profile-tabs-list" id="profile-tabs-list">
+                    <li><button class="profile-tab-item active" data-tab="titles">Тайтлы</button></li>
+                    <li><button class="profile-tab-item" data-tab="comments">Комментарии</button></li>
+                    <li><button class="profile-tab-item" data-tab="collections">Коллекции</button></li>
+                    <li><button class="profile-tab-item" data-tab="reviews">Отзывы</button></li>
+                    <li><button class="profile-tab-item" data-tab="history">История просмотров</button></li>
+                </ul>
+                <div class="profile-tab-indicator" id="profile-tab-indicator"></div>
+            </nav>
+        </header>
+
+        <div class="content-wrapper">
+            <aside class="content-sidebar-card" id="content-sidebar-card">
+                <section class="sidebar-content active" data-tab="titles">
+                    <h3 class="sidebar-title">Списки</h3>
+                    <ul class="sidebar-filter-list" id="titles-filter-list">
+                        <li><button class="sidebar-filter-item active" data-filter="all">Все <span class="filter-count" id="cnt-all">0</span></button></li>
+                        <li><button class="sidebar-filter-item" data-filter="reading">Читаю <span class="filter-count" id="cnt-reading">0</span></button></li>
+                        <li><button class="sidebar-filter-item" data-filter="planned">В планах <span class="filter-count" id="cnt-planned">0</span></button></li>
+                        <li><button class="sidebar-filter-item" data-filter="dropped">Брошено <span class="filter-count" id="cnt-dropped">0</span></button></li>
+                        <li><button class="sidebar-filter-item" data-filter="read">Прочитано <span class="filter-count" id="cnt-read">0</span></button></li>
+                        <li><button class="sidebar-filter-item" data-filter="favorite">Любимые <span class="filter-count" id="cnt-favorite">0</span></button></li>
+                    </ul>
+                </section>
+                
+                <section class="sidebar-content" data-tab="comments">
+                    <h3 class="sidebar-title">Фильтр</h3>
+                    <ul class="sidebar-radio-list">
+                        <li><label><input type="radio" name="comment-sort" value="all" checked> Все</label></li>
+                        <li><label><input type="radio" name="comment-sort" value="time"> По времени</label></li>
+                        <li><label><input type="radio" name="comment-sort" value="rating"> По рейтингу</label></li>
+                    </ul>
+                </section>
+
+                <section class="sidebar-content" data-tab="collections">
+                    <h3 class="sidebar-title">Фильтр</h3>
+                    <ul class="sidebar-radio-list">
+                        <li><label><input type="radio" name="collection-filter" value="my" checked> Мои коллекции</label></li>
+                        <li><label><input type="radio" name="collection-filter" value="fav"> Избранное</label></li>
+                    </ul>
+                </section>
+            </aside>
+
+            <main class="profile-content-card">
+
+                <section class="tab-content active" data-tab="titles">
+                    <div class="titles-header-row">
+                        <div class="search-input-wrapper">
+                            <input type="search" class="search-input" placeholder="Поиск по названию">
+                        </div>
+                        <button class="edit-trigger-btn" id="edit-trigger-btn"><img src="../assets/img/svg/edit.svg" alt=""></button>
+                    </div>
+
+                    <div class="title-card-grid" id="titles-grid">
+                        <p id="empty-msg-titles" class="empty-message" style="display:none;">В этом списке пока нет тайтлов</p>
+                    </div>
+                </section>
+
+                <section class="tab-content" data-tab="comments">
+                    <div class="comments-list">
+                        <p id="empty-msg-comments" class="empty-message" style="display:none;">Комментариев не найдено</p>
+                    </div>
+                </section>
+
+                <section class="tab-content" data-tab="collections">
+                    <div class="collection-card-grid">
+                        <p id="empty-msg-collections" class="empty-message" style="display:none;">В этом списке пока нет коллекций</p>
+                    </div>
+                </section>
+
+                <section class="tab-content" data-tab="reviews">
+                    <div class="reviews-filter-bar">
+                        <button class="reviews-filter-btn active" data-filter="all">Все <span>3</span></button>
+                        <button class="reviews-filter-btn" data-filter="positive">Положительные <span>1</span></button>
+                        <button class="reviews-filter-btn" data-filter="neutral">Нейтральные <span>1</span></button>
+                        <button class="reviews-filter-btn" data-filter="negative">Отрицательные <span>1</span></button>
+                    </div>
+
+                    <div class="review-card-list">
+                        <p id="empty-msg-reviews" class="empty-message" style="display:none;">Нет отзывов</p>
+                    </div>
+                </section>
+
+                <section class="tab-content" data-tab="history">
+                    <div class="history-grid">
+                        
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-move">
+        <div class="modal-window">
+            <div class="modal-header">
+                <h3>Переместить в...</h3>
+                <button class="modal-close">✕</button>
+            </div>
+            <ul class="modal-list">
+                <li><button class="modal-list-btn" data-target="reading">Читаю</button></li>
+                <li><button class="modal-list-btn" data-target="planned">В планах</button></li>
+                <li><button class="modal-list-btn" data-target="dropped">Брошено</button></li>
+                <li><button class="modal-list-btn" data-target="read">Прочитано</button></li>
+                <li><button class="modal-list-btn" data-target="favorite">Любимые</button></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-delete">
+        <div class="modal-window">
+            <div class="modal-header-confirm">
+                <h3>Подтверждение</h3>
+                <button class="modal-close"><img src="../assets/img/svg/close.svg" alt=""></button>
+            </div>
+            <p class="modal-text-confirm">Вы действительно хотите удалить выбранные элементы?</p>
+            <div class="modal-actions">
+                <button class="modal-btn-cancel">Отменить</button>
+                <button class="modal-btn-delete" id="btn-confirm-delete">Удалить</button>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

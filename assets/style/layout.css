@@ -1,0 +1,169 @@
+/* ======================= ВЫПАДАЮЩЕЕ МЕНЮ (ВАША ВЕРСИЯ) ======================= */
+
+/* Мы немного меняем кнопку-триггер, чтобы она выглядела
+  как ваш '.menu-item' из style.css
+*/
+#user-menu-trigger {
+  background: none;
+  border: none;
+  cursor: pointer;
+  
+  /* Стили из вашего .menu-item */
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1;
+  padding: 6px 0;
+  white-space: nowrap;
+  font-family: var(--font-main);
+}
+#user-menu-trigger:hover {
+  opacity: 0.92;
+  color: #db1818;
+}
+
+
+/* Контейнер */
+.user-menu-container {
+  position: relative;
+}
+
+/* Общая кнопка-иконка (для Закладок, Настроек) */
+.icon-button {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s, color 0.2s;
+}
+.icon-button:hover {
+  background-color: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+.icon-button svg { width: 20px; height: 20px; }
+
+
+.dropdown-menu {
+  position: absolute;
+  top: 120%; 
+  right: 0;
+  width: 340px;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+  overflow: hidden;
+  /* МЕНЮ СКРЫТО (JS добавит .show) */
+  display: none; 
+}
+.dropdown-menu.show {
+  display: block;
+}
+
+/* 1. Блок профиля (с иконками) */
+.dropdown-profile-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border-bottom: 1px solid var(--border-color);
+}
+.dropdown-avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+}
+.dropdown-user-details {
+  flex-grow: 1; 
+}
+.dropdown-username {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* 2. Навигация */
+.dropdown-nav {
+  padding: 8px;
+  border-bottom: 1px solid var(--border-color);
+}
+.dropdown-link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 14px;
+  border-radius: 6px;
+  font-size: 15px;
+  color: var(--text-secondary);
+  transition: background-color 0.2s, color 0.2s;
+}
+.dropdown-link:hover {
+  background-color: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+.dropdown-link span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.dropdown-link svg {
+  width: 18px;
+  height: 18px;
+}
+.dropdown-link .chevron {
+  transition: transform 0.2s ease;
+}
+.dropdown-link.active .chevron {
+  transform: rotate(180deg);
+}
+
+
+/* 3. Подменю */
+.dropdown-submenu {
+  display: none; 
+  padding-left: 20px;
+  border-left: 3px solid var(--border-color);
+  margin: 4px 0 4px 14px;
+}
+.dropdown-submenu.show {
+  display: block;
+}
+.dropdown-submenu .dropdown-link {
+  font-size: 14px;
+}
+.dropdown-submenu .dropdown-link svg {
+  display: none;
+}
+
+
+/* 4. Кнопка Выхода */
+.dropdown-logout-button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: none;
+  border: none;
+  color: var(--accent-red);
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 14px 16px;
+  width: 100%;
+  text-align: left;
+  border-radius: 6px;
+  transition: background-color 0.2s, color 0.2s;
+}
+.dropdown-logout-button:hover {
+  background-color: rgba(217, 83, 79, 0.1); 
+}
+.dropdown-logout-button svg {
+  width: 18px;
+  height: 18px;
+}

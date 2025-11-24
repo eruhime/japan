@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Главная</title>
+
+  <script src="assets/script/script.js" defer></script>
+
+  <link rel="stylesheet" href="assets/style/style.css">
+</head>
+
+<body>
+
+  <section class="banner">
+    <div class="bottom-controls">
+      <div class="search-box" role="search" aria-label="Поиск">
+        <input type="text" placeholder="Поиск по меткам или названию" />
+        <img src="./assets/img/svg/search.svg" alt="Поиск" class="search-icon">
+      </div>
+    </div>
+  </section>
+
+  <section class="myth-section">
+    <p class="myth-text">
+      В туманах древней Японии скрывается история,<br>
+      которую не всегда удаётся разглядеть глазами.<br>
+      Здесь тайн и чудес больше, чем способен вместить человеческий взгляд.<br>
+      Легенды оживают в ночи,<br>
+      и лишь те, кто чувствует сердцем, могут ощутить их сияние.<br>
+      Пройдите через ворота Тори, где миф переплетается с реальностью,<br>
+      и откройте для себя загадки, которые хранят древние предания.
+    </p>
+  </section>
+
+  <swiper-container init="false"></swiper-container>
+
+  <section class="myth-section">
+    <p class="myth-text">
+      В туманах древней Японии скрывается история,<br>
+      которую не всегда удаётся разглядеть глазами.<br>
+      Здесь тайн и чудес больше, чем способен вместить человеческий взгляд.<br>
+      Легенды оживают в ночи,<br>
+      и лишь те, кто чувствует сердцем, могут ощутить их сияние.<br>
+      Пройдите через ворота Тори, где миф переплетается с реальностью,<br>
+      и откройте для себя загадки, которые хранят древние предания.
+    </p>
+  </section>
+
+  <section class="video-section">
+    <div class="video-container">
+      <video id="myVideo" autoplay loop muted playsinline>
+        <source src="assets/img/japan.mp4" type="video/mp4">
+        Ваш браузер не поддерживает видео.
+      </video>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-content">
+      <div class="footer-text">
+        <p class="line1">Там, где реальность встречает духов, рождаются мифы.</p>
+        <p class="line2">Мир японских легенд ждет тебя.</p>
+      </div>
+      <div class="footer-socials">
+        <img src="assets/img/svg/youtube.svg" alt="YouTube" class="social-icon">
+        <img src="assets/img/svg/telegram.svg" alt="Telegram" class="social-icon">
+        <img src="assets/img/svg/vector.svg" alt="Vector" class="social-icon">
+      </div>
+    </div>
+  </footer>
+
+  <div class="search-overlay" id="searchOverlay">
+    <div class="search-modal">
+
+      <div class="modal-top-bar">
+        <div class="modal-search-box">
+          <img src="./assets/img/svg/search.svg" alt=""
+            class="modal-search-icon">
+          <input type="text" class="modal-search-input" placeholder="Поиск по названию или категориям">
+        </div>
+        <img src="./assets/img/svg/close.svg" alt="Закрыть" class="close-modal" id="closeModal">
+      </div>
+
+      <div class="modal-tabs">
+        <div class="tab active">Тайтлы</div>
+        <div class="tab">Категории</div>
+      </div>
+
+      <div class="modal-content">
+        <div class="results-list" id="resultsList">
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-element-bundle.min.js"></script>
+</body>
+
+</html>
